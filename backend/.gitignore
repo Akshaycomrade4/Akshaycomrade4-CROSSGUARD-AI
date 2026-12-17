@@ -1,0 +1,32 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Environment & credentials (NEVER commit secrets)
+.env
+.env.*
+!.env.example
+*serviceAccount*.json
+*firebase-adminsdk*.json
+*.pem
+*.key
+
+# Local database & uploaded media
+*.db
+*.sqlite
+*.sqlite3
+backups/
+uploads/*
+!uploads/.gitkeep
+processed/*
+!processed/.gitkeep
+
+# YOLO model weights
+*.pt
+*.onnx
+runs/

@@ -1,0 +1,65 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Firebase credentials
+serviceAccountKey.json
+*serviceAccount*.json
+*firebase-adminsdk*.json
+
+# Database and runtime data
+*.db
+*.sqlite
+*.sqlite3
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/processed/*
+!backend/processed/.gitkeep
+backend/backups/
+
+# AI model weights
+*.pt
+*.onnx
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# System/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Nested environment files and secrets
+**/.env
+**/.env.*
+!**/.env.example
+**/serviceAccountKey.json
+**/*serviceAccount*.json
+**/*firebase-adminsdk*.json
+
+# Nested environments and generated files
+**/.venv/
+**/venv/
+**/node_modules/
+**/dist/
+**/backups/
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+**/*.pt
+**/*.onnx
+
+# Generated uploads and processed videos
+**/uploads/*
+!**/uploads/.gitkeep
+**/processed/*
+!**/processed/.gitkeep

@@ -1,0 +1,282 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --cg-bg: #0B1220;
+    --cg-surface: #111C2E;
+    --cg-card: #162338;
+    --cg-elevated: #1E2F4A;
+    --cg-border: rgba(30, 41, 59, 0.92);
+    --cg-border-muted: rgba(51, 65, 85, 0.8);
+    --cg-text: #F8FAFC;
+    --cg-text-secondary: #CBD5E1;
+    --cg-text-muted: #94A3B8;
+    --cg-grid: #1E2F4A;
+    --cg-tooltip-bg: #111C2E;
+    --cg-tooltip-border: #334155;
+    --cg-tooltip-text: #F8FAFC;
+  }
+
+  html.light {
+    color-scheme: light;
+    --cg-bg: #F1F5F9;
+    --cg-surface: #FFFFFF;
+    --cg-card: #FFFFFF;
+    --cg-elevated: #E2E8F0;
+    --cg-border: #CBD5E1;
+    --cg-border-muted: #CBD5E1;
+    --cg-text: #0F172A;
+    --cg-text-secondary: #334155;
+    --cg-text-muted: #475569;
+    --cg-grid: #E2E8F0;
+    --cg-tooltip-bg: #FFFFFF;
+    --cg-tooltip-border: #CBD5E1;
+    --cg-tooltip-text: #0F172A;
+  }
+
+  body {
+    background-color: var(--cg-bg);
+    color: var(--cg-text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+}
+
+/* ============================================================================
+   SYSTEM-WIDE LIGHT THEME INTEGRATION (applies to layout, cards, tables,
+   forms, dialogs, dropdowns, charts, monitoring panels, and map popups)
+   ============================================================================ */
+html.light .bg-\[\#0B1220\],
+html.light .bg-\[\#0B1220\]\/95,
+html.light .bg-\[\#0B1220\]\/90,
+html.light .bg-\[\#0B1220\]\/85,
+html.light .bg-\[\#0B1220\]\/70,
+html.light .bg-\[\#0B1220\]\/60 {
+  background-color: #F8FAFC !important;
+}
+
+html.light .bg-\[\#111C2E\],
+html.light .bg-\[\#111C2E\]\/95,
+html.light .bg-\[\#111C2E\]\/90 {
+  background-color: #FFFFFF !important;
+}
+
+html.light .bg-\[\#162338\],
+html.light .bg-\[\#162338\]\/40 {
+  background-color: #FFFFFF !important;
+}
+
+html.light .bg-\[\#1E2F4A\],
+html.light .hover\:bg-\[\#1E2F4A\]:hover,
+html.light .hover\:bg-\[\#1E2F4A\]\/40:hover,
+html.light .hover\:bg-\[\#1E2F4A\]\/30:hover {
+  background-color: #E2E8F0 !important;
+}
+
+html.light .hover\:bg-\[\#162338\]:hover {
+  background-color: #F1F5F9 !important;
+}
+
+html.light .border-slate-800,
+html.light .border-slate-800\/90,
+html.light .border-slate-800\/80,
+html.light .border-slate-800\/70,
+html.light .border-slate-700,
+html.light .border-slate-700\/80,
+html.light .border-slate-700\/70 {
+  border-color: #CBD5E1 !important;
+}
+
+html.light .divide-slate-800\/70 > :not([hidden]) ~ :not([hidden]),
+html.light .divide-slate-800 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #E2E8F0 !important;
+}
+
+/* Text legibility in Light Mode while keeping white text on colored primary buttons */
+html.light .text-slate-100 {
+  color: #0F172A !important;
+}
+
+html.light .text-slate-200 {
+  color: #1E293B !important;
+}
+
+html.light .text-slate-300 {
+  color: #334155 !important;
+}
+
+html.light .text-slate-400 {
+  color: #475569 !important;
+}
+
+html.light .text-slate-500 {
+  color: #64748B !important;
+}
+
+html.light .text-white:not(.bg-blue-600):not(.bg-red-600):not(.bg-emerald-600):not(.bg-cyan-600) {
+  color: #0F172A !important;
+}
+
+html.light button.bg-blue-600,
+html.light button.bg-red-600,
+html.light button.bg-emerald-600,
+html.light a.bg-blue-600,
+html.light .bg-blue-600 .text-white,
+html.light .bg-red-600 .text-white,
+html.light .bg-emerald-600 .text-white,
+html.light .bg-red-500.text-white {
+  color: #FFFFFF !important;
+}
+
+html.light .text-cyan-300,
+html.light .text-cyan-400 {
+  color: #0E7490 !important;
+}
+
+html.light .text-blue-300,
+html.light .text-blue-400 {
+  color: #1D4ED8 !important;
+}
+
+html.light .text-emerald-300,
+html.light .text-emerald-400 {
+  color: #15803D !important;
+}
+
+html.light .text-amber-200,
+html.light .text-amber-300,
+html.light .text-amber-400 {
+  color: #B45309 !important;
+}
+
+html.light .text-red-200,
+html.light .text-red-300,
+html.light .text-red-400 {
+  color: #DC2626 !important;
+}
+
+html.light .text-orange-400 {
+  color: #C2410C !important;
+}
+
+html.light .text-purple-400 {
+  color: #7E22CE !important;
+}
+
+html.light .text-yellow-400 {
+  color: #A16207 !important;
+}
+
+html.light .text-fuchsia-400 {
+  color: #A21CAF !important;
+}
+
+html.light .hover\:text-white:hover:not(.bg-blue-600):not(.bg-red-600):not(.bg-emerald-600):not(.bg-cyan-600) {
+  color: #0F172A !important;
+}
+
+html.light .shadow-panel {
+  box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.06) !important;
+}
+
+/* Preserve dark cinema container strictly for raw traffic video playback */
+html.light [data-keep-dark="true"] {
+  background-color: #070C16 !important;
+  color: #F8FAFC !important;
+}
+
+html.light [data-keep-dark="true"] .text-white {
+  color: #F8FAFC !important;
+}
+
+/* Recharts crisp theming across Light and Dark modes */
+html.light .recharts-cartesian-grid line {
+  stroke: #E2E8F0 !important;
+}
+
+html.light .recharts-text,
+html.light .recharts-cartesian-axis-tick-value {
+  fill: #475569 !important;
+}
+
+html.light .recharts-default-tooltip {
+  background-color: #FFFFFF !important;
+  border-color: #CBD5E1 !important;
+  color: #0F172A !important;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12) !important;
+}
+
+html.light .recharts-tooltip-item,
+html.light .recharts-tooltip-label,
+html.light .recharts-legend-item-text {
+  color: #0F172A !important;
+}
+
+/* Custom slim scrollbars for command center panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cg-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #273D5E;
+  border-radius: 9999px;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3B82F6;
+}
+
+/* Leaflet map & popup theming */
+.leaflet-container {
+  background-color: var(--cg-bg);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background-color: var(--cg-card);
+  color: var(--cg-text);
+  border: 1px solid var(--cg-border);
+  box-shadow: 0 14px 28px rgba(2, 6, 23, 0.45);
+}
+
+.leaflet-popup-close-button {
+  color: var(--cg-text-muted) !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: var(--cg-text) !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(11, 18, 32, 0.85) !important;
+  color: #94A3B8 !important;
+  font-size: 11px !important;
+}
+
+html.light .leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: #475569 !important;
+}
+
+.leaflet-control-attribution a {
+  color: #22D3EE !important;
+}
+
+html.light .leaflet-control-attribution a {
+  color: #0E7490 !important;
+}

@@ -1,0 +1,17 @@
+# CROSSGUARD AI – Custom Indian Road Traffic YOLO11 Dataset Configuration
+# Update `path` to your local dataset directory before training.
+
+path: ./datasets/indian_road_traffic
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: person
+  1: bicycle
+  2: car
+  3: motorcycle
+  4: bus
+  5: truck
+  6: auto_rickshaw
+  7: e_rickshaw
