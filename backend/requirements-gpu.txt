@@ -1,0 +1,29 @@
+# Local NVIDIA GPU Development Dependencies (e.g., Windows RTX 4060)
+# Usage: pip install -r requirements-gpu.txt
+--extra-index-url https://download.pytorch.org/whl/cu126
+
+# Core Web Framework
+fastapi==0.115.12
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+pydantic==2.11.3
+pydantic-settings==2.8.1
+python-dotenv==1.1.0
+
+# Firebase Admin SDK
+firebase-admin==6.8.0
+
+# Database
+SQLAlchemy==2.0.59
+
+# Computer Vision & AI (YOLO11n + ByteTrack - CUDA GPU)
+numpy>=1.26.4,<2.3
+opencv-python==4.10.0.84
+ultralytics==8.3.109
+lap==0.5.12
+torch==2.6.0
+torchvision==0.21.0
+
+# Testing & HTTP Client
+pytest==8.3.5
+httpx==0.28.1

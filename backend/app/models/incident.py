@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+from typing import Optional
 from sqlalchemy import DateTime, Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.database import Base
@@ -9,13 +10,13 @@ class Incident(Base):
 
     id: Mapped[str] = mapped_column(String(64), primary_key=True, index=True)
     owner_uid: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
-    camera_id: Mapped[str | None] = mapped_column(
+    camera_id: Mapped[Optional[str]] = mapped_column(
         String(64),
         ForeignKey("cameras.id", ondelete="SET NULL"),
         nullable=True,
         index=True,
     )
-    video_id: Mapped[str | None] = mapped_column(
+    video_id: Mapped[Optional[str]] = mapped_column(
         String(64),
         ForeignKey("video_jobs.id", ondelete="SET NULL"),
         nullable=True,
@@ -29,10 +30,10 @@ class Incident(Base):
     risk_level: Mapped[str] = mapped_column(String(16), nullable=False, index=True)
     confidence: Mapped[float] = mapped_column(Float, nullable=False, default=0.0)
     description: Mapped[str] = mapped_column(Text, nullable=False)
-    pedestrian_track_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
-    vehicle_track_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
-    time_to_conflict: Mapped[float | None] = mapped_column(Float, nullable=True)
-    video_timestamp: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    pedestrian_track_id: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    vehicle_track_id: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    time_to_conflict: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    video_timestamp: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
     evidence_json: Mapped[str] = mapped_column(Text, nullable=False, default="{}")
     timestamp: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
@@ -53,9 +54,9 @@ class Incident(Base):
         index=True,
     )
     validation_notes: Mapped[str] = mapped_column(Text, nullable=False, default="")
-    validated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
-    validated_by: Mapped[str | None] = mapped_column(String(128), nullable=True)
-    alert_latency_ms: Mapped[float | None] = mapped_column(Float, nullable=True)
+    validated_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    validated_by: Mapped[Optional[str]] = mapped_column(String(128), nullable=True)
+    alert_latency_ms: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
 
     camera = relationship("Camera", back_populates="incidents")
     detections = relationship(
@@ -77,7 +78,7 @@ class VideoJob(Base):
 
     id: Mapped[str] = mapped_column(String(64), primary_key=True, index=True)
     owner_uid: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
-    camera_id: Mapped[str | None] = mapped_column(
+    camera_id: Mapped[Optional[str]] = mapped_column(
         String(64),
         ForeignKey("cameras.id", ondelete="SET NULL"),
         nullable=True,
@@ -86,22 +87,22 @@ class VideoJob(Base):
     stored_filename: Mapped[str] = mapped_column(String(255), nullable=False)
     content_type: Mapped[str] = mapped_column(String(120), nullable=False, default="")
     file_size_bytes: Mapped[int] = mapped_column(Integer, nullable=False)
-    file_hash: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    file_hash: Mapped[Optional[str]] = mapped_column(String(64), nullable=True, index=True)
     status: Mapped[str] = mapped_column(String(32), nullable=False, default="UPLOADED", index=True)
-    fps: Mapped[float | None] = mapped_column(Float, nullable=True)
-    frame_count: Mapped[int | None] = mapped_column(Integer, nullable=True)
-    width: Mapped[int | None] = mapped_column(Integer, nullable=True)
-    height: Mapped[int | None] = mapped_column(Integer, nullable=True)
-    duration_sec: Mapped[float | None] = mapped_column(Float, nullable=True)
+    fps: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    frame_count: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+    width: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+    height: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+    duration_sec: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
     processed_frames: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     summary_json: Mapped[str] = mapped_column(Text, nullable=False, default="{}")
-    error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
+    error_message: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
     )
-    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    completed_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class TrackedObject(Base):
@@ -115,7 +116,7 @@ class TrackedObject(Base):
         index=True,
     )
     owner_uid: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
-    camera_id: Mapped[str | None] = mapped_column(
+    camera_id: Mapped[Optional[str]] = mapped_column(
         String(64),
         ForeignKey("cameras.id", ondelete="SET NULL"),
         nullable=True,
@@ -143,20 +144,20 @@ class AlertLatencyLog(Base):
     __tablename__ = "alert_latency_logs"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    incident_id: Mapped[str | None] = mapped_column(
+    incident_id: Mapped[Optional[str]] = mapped_column(
         String(64),
         ForeignKey("incidents.id", ondelete="CASCADE"),
         nullable=True,
         index=True,
     )
-    video_id: Mapped[str | None] = mapped_column(
+    video_id: Mapped[Optional[str]] = mapped_column(
         String(64),
         ForeignKey("video_jobs.id", ondelete="CASCADE"),
         nullable=True,
         index=True,
     )
     owner_uid: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
-    camera_id: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    camera_id: Mapped[Optional[str]] = mapped_column(String(64), nullable=True, index=True)
     frame_index: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     frame_capture_ts: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     detection_done_ts: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
@@ -184,13 +185,13 @@ class GroundTruthAnnotation(Base):
 
     id: Mapped[str] = mapped_column(String(64), primary_key=True, index=True)
     owner_uid: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
-    video_id: Mapped[str | None] = mapped_column(
+    video_id: Mapped[Optional[str]] = mapped_column(
         String(64),
         ForeignKey("video_jobs.id", ondelete="SET NULL"),
         nullable=True,
         index=True,
     )
-    camera_id: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    camera_id: Mapped[Optional[str]] = mapped_column(String(64), nullable=True, index=True)
     frame_index: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     timestamp_sec: Mapped[float] = mapped_column(Float, nullable=False, default=0.0)
     frame_width: Mapped[int] = mapped_column(Integer, nullable=False, default=640)
@@ -211,7 +212,7 @@ class ModelEvaluation(Base):
 
     id: Mapped[str] = mapped_column(String(64), primary_key=True, index=True)
     owner_uid: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
-    video_id: Mapped[str | None] = mapped_column(
+    video_id: Mapped[Optional[str]] = mapped_column(
         String(64),
         ForeignKey("video_jobs.id", ondelete="SET NULL"),
         nullable=True,

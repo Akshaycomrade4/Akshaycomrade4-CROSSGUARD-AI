@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     DATABASE_URL: str = f"sqlite:///{(BASE_DIR / 'crossguard.db').as_posix()}"
 
     FIREBASE_SERVICE_ACCOUNT_PATH: str = str(BASE_DIR / "serviceAccountKey.json")
+    FIREBASE_SERVICE_ACCOUNT_JSON: str = ""
     FIREBASE_PROJECT_ID: str = ""
 
     UPLOAD_DIR: str = str(BASE_DIR / "uploads")

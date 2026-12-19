@@ -1,3 +1,4 @@
+import json
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Optional
@@ -45,20 +46,34 @@ class FirebaseAdminManager:
             self._init_error = None
             return
 
+        options: dict[str, Any] = {}
+        if settings.FIREBASE_PROJECT_ID:
+            options["projectId"] = settings.FIREBASE_PROJECT_ID
+
+        sa_json = (getattr(settings, "FIREBASE_SERVICE_ACCOUNT_JSON", "") or "").strip()
+        if sa_json:
+            try:
+                cred = credentials.Certificate(json.loads(sa_json))
+                firebase_admin.initialize_app(cred, options or None)
+                self._initialized = True
+                self._init_error = None
+                return
+            except Exception as exc:
+                self._initialized = False
+                self._init_error = f"Failed to initialize Firebase Admin SDK from FIREBASE_SERVICE_ACCOUNT_JSON: {exc}"
+                return
+
         sa_path = Path(settings.FIREBASE_SERVICE_ACCOUNT_PATH)
         if not sa_path.is_file():
             self._initialized = False
             self._init_error = (
                 f"Firebase service-account JSON not found at '{sa_path}'. "
-                "Provide FIREBASE_SERVICE_ACCOUNT_PATH in backend/.env to verify live tokens."
+                "Provide FIREBASE_SERVICE_ACCOUNT_PATH or FIREBASE_SERVICE_ACCOUNT_JSON to verify live tokens."
             )
             return
 
         try:
             cred = credentials.Certificate(str(sa_path))
-            options: dict[str, Any] = {}
-            if settings.FIREBASE_PROJECT_ID:
-                options["projectId"] = settings.FIREBASE_PROJECT_ID
             firebase_admin.initialize_app(cred, options or None)
             self._initialized = True
             self._init_error = None
