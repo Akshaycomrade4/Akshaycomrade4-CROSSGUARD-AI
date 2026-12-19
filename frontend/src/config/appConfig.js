@@ -3,7 +3,11 @@ export const appConfig = {
   appSubtitle: 'Intelligent Road Intersection Collision Prevention System',
   eventContext: 'IIT Madras Road Safety Innovation Challenge & Hackathon 2027',
   version: '2.0.0',
-  apiBaseUrl: import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000',
+  apiBaseUrl:
+    import.meta.env.VITE_API_BASE_URL ||
+    (import.meta.env.PROD
+      ? 'https://crossguard-ai-backend.onrender.com'
+      : 'http://localhost:8000'),
   isDemoMode: false,
   backendStatus: 'System Offline',
   aiEngineStatus: 'AI Monitoring Standby',

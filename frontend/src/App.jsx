@@ -60,10 +60,12 @@ export default function App() {
             >
               <Route path="/dashboard" element={<OverviewPage />} />
               <Route path="/monitoring" element={<LiveMonitoringPage />} />
+              <Route path="/live-monitoring" element={<Navigate to="/monitoring" replace />} />
               <Route path="/risk-analysis" element={<RiskAnalysisPage />} />
               <Route path="/hotspots" element={<HotspotMapPage />} />
               <Route path="/analytics" element={<AnalyticsPage />} />
               <Route path="/history" element={<IncidentHistoryPage />} />
+              <Route path="/incident-history" element={<Navigate to="/history" replace />} />
               <Route path="/cameras" element={<CameraConfigPage />} />
               <Route path="/settings" element={<SettingsPage />} />
             </Route>
